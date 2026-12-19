@@ -5,26 +5,63 @@
 <h1 align="center">Apple Design Agent</h1>
 
 <p align="center">
-  A design and review skill for Claude Code, Codex, Cursor and other agents.
+  An open source design skill for Claude Code, Codex, Cursor and other agents.
   <br>
   Built by <a href="https://developrstudio.xyz">Developr Studio</a> · <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> ·
+  <a href="#examples-and-use-cases">Use cases</a> ·
   <a href="#try-a-review">Try a review</a> ·
+  <a href="#install">Install</a> ·
   <a href="#how-the-skill-uses-the-hig">Apple HIG</a> ·
   <a href="#app-store-preflight">App Store preflight</a> ·
   <a href="#verification">Verification</a>
 </p>
 
-![Concept showing the same workout timer on iPhone, iPad, Mac and Apple Watch. The exercise stays selected as the layout changes.](docs/workout.svg)
+## What the skill does and why we built it
 
-A workout timer should keep counting when someone narrows an iPad window. A person using VoiceOver should be able to pause it without hearing every second announced. On Apple Watch, the timer should show the correct interval when the wrist comes back up. On Mac, the Pause command should act on the session in the active window.
+**Apple Design Agent** gives coding agents reusable instructions for applying [Apple’s Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/getting-started). Use it to design, build and review interfaces for iPhone, iPad, Mac, Apple Watch and responsive websites.
 
-**Apple UI Design Skill** turns the [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/getting-started) into decisions like these. Give your agent a task and a screen, codebase or build. Ask it to design a flow, implement a change, audit an interface or prepare a release review.
+We built the skill at Developr Studio because a polished screen can still leave someone stuck. A checkout can look complete until a payment fails and the customer has to enter their address all over again. The skill asks the agent to follow the entire task, including how people recover when something goes wrong.
 
-Start with [a sample iPad review](#try-a-review) if you want to see what an agent can do with a description alone.
+Give your agent a goal and share a description, screenshot, codebase or build. A review explains how each issue affects users, suggests a fix and gives you a way to test it. The agent flags any behavior it could not verify.
+
+## Examples and use cases
+
+| When you want to | Try asking your agent |
+| --- | --- |
+| Design a new flow | Sketch checkout on iPhone and iPad. Show how a customer can retry a failed payment without losing their address. |
+| Improve accessibility | Update this SwiftUI settings screen so every label stays readable at the largest Dynamic Type size. Show me how you tested it. |
+| Test a website | Check this form on a phone and a desktop. Can I reach Submit with the onscreen keyboard open or by using only the Tab key? |
+| Review an existing app | Review the Save command in this Mac app. With two documents open, how can I confirm which one will receive my changes? |
+| Compare visual treatments | Show the media toolbar with standard controls and with Liquid Glass. Keep captions solid and show what happens with Reduce Transparency enabled. |
+| Prepare for submission | Check this Mac App Store archive and the review notes. Separate confirmed issues from checks that still need a person. Do not upload anything. |
+
+## Try a review
+
+Imagine you are designing a workout timer. Someone is halfway through a set when they narrow the iPad window. The exercise list can disappear to make room, but the timer should keep counting.
+
+![One workout in progress on iPhone, iPad, Mac and Apple Watch. Each view shows Squats, 29 seconds remaining and a Pause button.](docs/workout.svg)
+
+The illustration shows what each layout keeps visible. It cannot tell you whether the timer survives a resize, whether VoiceOver can reach Pause or which session a Mac keyboard command controls.
+
+You can try an iPad review with just a description. After you [install the skill](#install), paste this request after your agent’s skill command.
+
+> Review a workout timer for iPad. The timer resets when I narrow the window. Reset is available only by swiping. Keep standard materials. I have no build to share. Give me a fix and a retest for each issue, and identify what you cannot verify.
+
+A useful response separates your observations from what the agent can reproduce.
+
+| Observation | Design change | Retest |
+| --- | --- | --- |
+| Resizing resets the session | Store the exercise, start time and pause state with the session. Let each layout render that same state. | Start a session, narrow the window and widen it again. Check that elapsed time advances and the same exercise remains selected. |
+| Reset requires a swipe | Add a labeled Reset action and a way to cancel before progress is lost. Keep the gesture as a shortcut. | Use touch, a keyboard and VoiceOver to find Reset. Cancel it and verify that the timer continues. |
+
+The agent can propose these changes from the description. It still needs the running app to confirm focus behavior, timing and screen reader output.
+
+### Get better results
+
+Name the **task** and **platform**, explain what must stay the same and say whether you want a review or code changes. Include the screen before the action, the result and one error state. For code reviews, share the relevant files and the steps to reach the feature. Remove private user data, credentials and customer records first.
 
 ## Install
 
@@ -76,35 +113,6 @@ test ! -e .agents/skills/apple-ui-design &&
 ```
 
 For an agent with file access and no skill discovery, point it at [SKILL.md](skills/apple-ui-design/SKILL.md). A chat assistant can review screenshots and discuss flows. It needs a tool connection or supplied test results to verify a running app.
-
-## Try a review
-
-You can try the following request without an Xcode project. Paste it after the command for your agent.
-
-> Review a workout timer for iPad. The timer resets when I narrow the window. Reset is available only by swiping. Keep standard materials. I have no build to share. Give me a fix and a retest for each issue, and identify what you cannot verify.
-
-A useful response separates your observations from what the agent can reproduce.
-
-| Observation | Design change | Retest |
-| --- | --- | --- |
-| Resizing resets the session | Store the exercise, start time and pause state with the session. Let each layout render that same state. | Start a session, narrow the window and widen it again. Check that elapsed time advances and the same exercise remains selected. |
-| Reset requires a swipe | Add a labeled Reset action and a way to cancel before progress is lost. Keep the gesture as a shortcut. | Use touch, a keyboard and VoiceOver to find Reset. Cancel it and verify that the timer continues. |
-
-The agent can propose these changes from the description. It still needs the running app to confirm focus behavior, timing and screen reader output.
-
-### Get better results
-
-Include the **task**, **platform**, **evidence**, **constraints** and **expected output**. Identify what must stay unchanged. Ask for a review first if you want to decide which fixes to implement.
-
-| Goal | Example request |
-| --- | --- |
-| Design | Sketch checkout on iPhone and iPad. Show the first action, the payment failure state and how to retry without losing the address. |
-| Implement | Update the existing SwiftUI settings screen. Support the largest Dynamic Type sizes. Preserve the minimum OS version and show which tests ran. |
-| Audit | Review the attached Mac window. Trace what happens when I switch documents and press Save. Separate visible evidence from behavior that needs a running app. |
-| Compare | Show standard and Liquid variants of only the media toolbar. Keep captions solid. Explain when the opaque fallback appears. |
-| Prepare a release | Inspect the Mac App Store archive and review notes. Report confirmed issues first. List missing evidence and the smallest next test. Do not upload anything. |
-
-For code reviews, supply the relevant files and the path into the feature. For visual reviews, include the screen before the action, the result and one error state. Remove private user data, credentials and customer records before sharing evidence.
 
 ## How the skill uses the HIG
 
