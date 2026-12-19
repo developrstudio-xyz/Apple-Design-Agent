@@ -1,0 +1,10 @@
+{
+  "name": "apple-design-agent",
+  "version": "1.0.0",
+  "description": "Design and review interfaces using Apple platform guidance. Inspect iPhone, iPad, Apple Watch and Mac builds before App Store review.",
+  "author": { "name": "Developr Studio", "url": "https://developrstudio.xyz" },
+  "homepage": "https://github.com/developrstudio-xyz/Apple-Design-Agent",
+  "repository": "https://github.com/developrstudio-xyz/Apple-Design-Agent",
+  "license": "MIT",
+  "keywords": ["design", "accessibility", "swiftui", "ios", "macos", "ipad", "watchos", "app-store"]
+}

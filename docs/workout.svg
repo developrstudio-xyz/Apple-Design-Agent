@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1290 346" width="1290" height="346" role="img" aria-labelledby="title desc">
+<title id="title">One session on four devices</title>
+<desc id="desc">The iPhone centers a timer, iPad adds an exercise list and Mac includes a session inspector. Apple Watch shows the time and primary action. The selected exercise and time stay the same.</desc>
+<defs>
+  <radialGradient id="bg" cx="47%" cy="28%" r="80%">
+    <stop stop-color="#193869"/><stop offset=".6" stop-color="#0e1832"/><stop offset="1" stop-color="#080a14"/>
+  </radialGradient>
+  <linearGradient id="stroke" x2="1" y2="1"><stop stop-color="#97acd1"/><stop offset="1" stop-color="#36405e"/></linearGradient>
+  <linearGradient id="ring" x2=".85" y2=".9"><stop stop-color="#50daff"/><stop offset="1" stop-color="#3874ff"/></linearGradient>
+  <g id="timer" text-anchor="middle">
+    <text y="-74" font-size="16" font-weight="600">Squats</text>
+    <circle r="54" fill="none" stroke="#202b46" stroke-width="8"/>
+    <circle r="54" fill="none" stroke="url(#ring)" stroke-width="8" stroke-dasharray="220 120" transform="rotate(-90)" stroke-linecap="round"/>
+    <text y="8" font-size="28" font-weight="600" letter-spacing="-1">00:29</text>
+    <rect x="-47" y="76" width="94" height="32" rx="16" fill="#1667de"/>
+    <path d="M-24 87v10m5-10v10" stroke="#fff" stroke-width="3"/>
+    <text x="9" y="97" font-size="14" font-weight="600">Pause</text>
+  </g>
+  <g id="list">
+    <text y="15" font-size="15" font-weight="600">Exercises</text>
+    <g font-size="13" fill="#c2cbdf">
+      <text y="52">Warm up</text>
+      <rect x="-8" y="68" width="108" height="32" fill="#2157ab" rx="8"/>
+      <text y="89" fill="white" font-weight="600">Squats</text>
+      <text y="126">Rest</text><text y="163">Lunges</text>
+    </g>
+  </g>
+</defs>
+<rect width="1290" height="346" rx="30" fill="url(#bg)"/>
+<g font-family="system-ui, Helvetica, Arial, sans-serif" fill="white">
+  <rect x="50" y="25" width="144" height="262" rx="30" fill="#090e1b" stroke="url(#stroke)" stroke-width="3"/>
+  <rect x="101" y="37" width="42" height="10" rx="5" fill="#262d3d"/>
+  <use xlink:href="#timer" transform="translate(122 148) scale(.92)"/>
+  <rect x="96" y="274" width="52" height="3" rx="1.5" fill="#eaf1ff"/>
+  <rect x="240" y="48" width="326" height="239" rx="21" fill="#090e1b" stroke="url(#stroke)" stroke-width="3"/>
+  <rect x="249" y="57" width="126" height="221" rx="13" fill="#161e31"/>
+  <use xlink:href="#list" x="266" y="77"/>
+  <use xlink:href="#timer" transform="translate(470 156) scale(.96)"/>
+  <rect x="612" y="38" width="458" height="249" rx="16" fill="#090e1b" stroke="url(#stroke)" stroke-width="2"/>
+  <rect x="614" y="40" width="127" height="245" rx="14" fill="#161e31"/>
+  <circle cx="633" cy="56" r="4" fill="#ff6c65"/><circle cx="647" cy="56" r="4" fill="#ffca4e"/><circle cx="661" cy="56" r="4" fill="#3bda84"/>
+  <use xlink:href="#list" x="630" y="81"/>
+  <use xlink:href="#timer" transform="translate(837 150) scale(.96)"/>
+  <path d="M935 40v245" stroke="#293147"/>
+  <g transform="translate(951 96)" font-size="13">
+    <text font-weight="600" font-size="15">Session</text>
+    <g fill="#9baac8"><text y="37">Interval</text><text y="97">Next exercise</text></g>
+    <text y="58">2 of 4</text><text y="118">Rest</text>
+  </g>
+  <g transform="translate(1182 166)">
+    <rect x="-43" y="-115" width="86" height="230" rx="23" fill="#273454"/>
+    <rect x="58" y="-43" width="12" height="29" rx="6" fill="#7686a5"/>
+    <rect x="-61" y="-74" width="122" height="148" rx="32" fill="#090e1b" stroke="url(#stroke)" stroke-width="3"/>
+    <g text-anchor="middle">
+      <text y="-40" font-size="14" font-weight="500">Squats</text>
+      <text y="-4" font-size="29" font-weight="600" letter-spacing="-1" fill="#66cbff">00:29</text>
+      <rect x="-44" y="12" width="88" height="42" rx="21" fill="#1667de"/>
+      <text y="38" font-size="15" font-weight="600">Pause</text>
+    </g>
+  </g>
+  <g text-anchor="middle" fill="#d4e5ff" font-size="16" font-weight="500">
+    <text x="122" y="320">iPhone</text><text x="403" y="320">iPad</text><text x="841" y="320">Mac</text><text x="1182" y="320">Apple Watch</text>
+  </g>
+</g>
+</svg>

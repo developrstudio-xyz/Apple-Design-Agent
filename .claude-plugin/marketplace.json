@@ -1,0 +1,12 @@
+{
+  "name": "developr-studio",
+  "description": "Design and review interfaces for Apple platforms with skills from Developr Studio.",
+  "owner": { "name": "Developr Studio" },
+  "plugins": [
+    {
+      "name": "apple-design-agent",
+      "source": "./",
+      "description": "Apple interface design, accessibility and App Store preflight for Claude Code."
+    }
+  ]
+}
