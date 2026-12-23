@@ -42,8 +42,11 @@ svg { width: 1.2em; height: 1.2em; stroke: currentColor; fill: none; stroke-widt
   background: var(--panel); border-radius: 20px; padding: 16px; justify-content: space-between;
   box-shadow: 0 8px 28px #15115133;
 }
+.inbox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
 strong { font-variant-numeric: tabular-nums; font-size: 1.2em; letter-spacing: -.025em }
 #count { color: var(--soft) }
+#visibility { min-width: 44px; padding: .3em; border: none; color: var(--accent); background: transparent }
+#visibility[aria-expanded="true"] .slash { display: none }
 .row { gap: 8px }
 button, select {
   min-height: 44px; max-width: 100%; padding: .55em 1em; font: inherit; font-weight: 550;
@@ -56,7 +59,7 @@ button:active { transform: translateY(1px) }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
 .settings, .summary { padding: 16px clamp(16px, 3vw, 28px); justify-content: space-between }
 label { cursor: pointer; gap: 8px; min-height: 44px; font-size: .94rem }
-input { accent-color: var(--accent); margin: 0; width: 20px; height: 20px; cursor: pointer }
+input { accent-color: var(--accent); margin: 0; width: 20px; height: 20px; flex-shrink: 0; cursor: pointer }
 .summary { padding-top: 0; color: var(--soft); font-size: .9rem }
 output { font-weight: 600; color: var(--ink) }
 .liquid, .fallback, [data-liquid] .standard { display: none }
@@ -78,11 +81,13 @@ output { font-weight: 600; color: var(--ink) }
   [data-liquid]:not([data-solid]) .liquid { display: none }
 }
 @media (max-width: 600px) {
+  h1 { font-size: 1.5rem }
   .settings { display: grid; gap: 4px }
   .settings label { justify-content: space-between }
+  .settings label:has(input) { flex-wrap: nowrap }
   .settings input { order: 1 }
   .row { width: 100% }
-  .row button { flex: 1 0 auto }
+  .row button { flex: 1 0 auto; padding-inline: .45em }
 }
 </style>
 </head>
@@ -97,7 +102,12 @@ output { font-weight: 600; color: var(--ink) }
   <section class="preview" aria-label="Interactive web preview">
     <div class="stage">
       <div class="bar">
-        <strong>Inbox · <span id="count">3</span></strong>
+        <div class="inbox">
+          <strong>Inbox<span id="total"> · <span id="count">3</span></span></strong>
+          <button id="visibility" aria-label="Hide task count" title="Hide task count" aria-controls="total status" aria-expanded="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+          </button>
+        </div>
         <div class="row">
           <button id="undo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11q7 0 7 10"/></svg>Reset</button>
           <button class="primary" id="add"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add task</button>
@@ -127,7 +137,8 @@ output { font-weight: 600; color: var(--ink) }
   </section>
   <section>
     <h2>Try it with a keyboard</h2>
-    <p>Use Tab to focus Add task and Space to change the count. Reset returns to three tasks. Turn on Larger text to check how the controls wrap.</p>
+    <p>Use Tab to focus the eye button. Press Space and check that its accessible name changes from “Hide task count” to “Show task count”. Press Space again to restore the count. Add task increases it and Reset returns it to three.</p>
+    <p>Larger text scales this web preview to 200%. Check that every action stays readable and reachable. Test the largest Dynamic Type sizes and listen to VoiceOver labels separately in the native app.</p>
     <p>Liquid mode is a web approximation. The toolbar stays solid when your display settings or browser limit transparency.</p>
   </section>
 </main>
@@ -138,7 +149,7 @@ function update() {
   const root = document.documentElement;
   const choice = byId('appearance').value;
   root.dataset.theme = choice === 'system' ? (systemDark.matches ? 'dark' : 'light') : choice;
-  root.style.fontSize = byId('large').checked ? '150%' : '100%';
+  root.style.fontSize = byId('large').checked ? '200%' : '100%';
   for (const id of ['liquid', 'solid']) root.toggleAttribute('data-' + id, byId(id).checked);
 }
 document.addEventListener('change', update);
@@ -152,6 +163,14 @@ function tasks(n) {
 }
 byId('undo').onclick = () => tasks(3);
 byId('add').onclick = () => tasks(Number(byId('count').textContent) + 1);
+const visibility = byId('visibility');
+visibility.onclick = () => {
+  const show = byId('total').hidden;
+  byId('total').hidden = byId('status').hidden = !show;
+  visibility.setAttribute('aria-expanded', String(show));
+  visibility.title = show ? 'Hide task count' : 'Show task count';
+  visibility.setAttribute('aria-label', visibility.title);
+};
 </script>
 </body>
 </html>

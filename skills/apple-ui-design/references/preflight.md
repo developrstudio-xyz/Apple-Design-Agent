@@ -47,7 +47,7 @@ Record applicability for every row. Follow live exceptions by region, category a
 | Accounts | Verify access without unnecessary login. If creation exists test in app deletion initiation through completion. For applicable third party primary login check equivalent privacy preserving login under current exceptions. | 4.8, 5.1.1 |
 | Payments | Classify digital goods versus physical services, region and exceptions. Verify required payment route, restore for restorable items, pending, cancellation, renewal price, duration, terms and subscription management. Test in sandbox. | 3.1 |
 | Community | For user content verify filtering, reporting, timely moderation, blocking and contact. Check child safety, parental gates, ads, regulated products, health claims and rights when applicable. | 1.2, 1.3, 1.4, 5 |
-| Accessibility | Run the platform design protocol, test common tasks and validate declared accessibility features. Keep HIG recommendations separate from mandatory declarations. | Apple accessibility documentation |
+| Accessibility | Run [largest Dynamic Type sizes and VoiceOver labels](accessibility.md) separately across common tasks on each target. Verify any support claims against current criteria. Keep design findings separate from store requirements. | Apple accessibility documentation |
 
 ### iPhone and iPad
 

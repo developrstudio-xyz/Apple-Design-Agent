@@ -4,7 +4,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ("shared", "ios", "tablet", "watch", "mac", "web", "components", "studio",
+ORDER = ("shared", "accessibility", "ios", "tablet", "watch", "mac", "web", "components", "studio",
          "liquid", "preflight", "report", "sources")
 
 

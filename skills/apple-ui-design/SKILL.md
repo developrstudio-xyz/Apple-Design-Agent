@@ -1,6 +1,6 @@
 ---
 name: apple-ui-design
-description: Design, implement or audit interfaces for iOS, iPadOS, watchOS, macOS and responsive websites. Use for Apple HIG reviews, accessibility, Apple Watch interactions, optional Liquid Glass and App Store or Mac App Store preflight.
+description: Design, implement or audit interfaces for iOS, iPadOS, watchOS, macOS and responsive websites. Use for Apple HIG reviews, accessibility, the largest Dynamic Type sizes, VoiceOver labels, Apple Watch interactions, optional Liquid Glass and App Store or Mac App Store preflight.
 license: MIT
 ---
 # Apple UI Design Skill
@@ -21,6 +21,12 @@ Inspect the target, framework, minimum OS, distribution channel and available ev
 | Mac | Native Mac or Catalyst | [Mac](references/mac.md) |
 
 Apply [shared design checks](references/shared.md) to every mode. For App Store or Mac App Store reviews use [submission preflight](references/preflight.md). Run the checker only for applicable targets with available artifacts or source. Map iPhone to `ios`, native iPad to `ipad`, Apple Watch to `watch` and the Mac App Store to `mac`. For a browser alone skip store checks. Web content inside a store binary needs both reviews. Apply platform behavior even with Flutter, React Native or other cross platform stacks.
+
+## Accessibility checks
+
+For each interface review or preflight, read the [accessibility protocol](references/accessibility.md) and report **Largest Dynamic Type sizes** and **VoiceOver labels** separately per target. Check the full size range through AX5 on iPhone and iPad, or the target's equivalent. Verify accessible names and actions before and after state changes. Give the evidence, impact, fix and retest. Mark checks you could not run as unknown and explain what to test next. A static build scan cannot verify either behavior.
+
+For new designs and implementations, plan for both checks and exercise them when possible. Respect narrower user requests. For a question about coverage, explain what the skill checks and which results require a running app.
 
 ## Work from a user task
 

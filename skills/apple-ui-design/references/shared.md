@@ -12,6 +12,8 @@ Start with the content people came for. Name one dominant action per decision. P
 
 ## Verification sequence
 
+Run the [largest text and VoiceOver checks](accessibility.md) on the main task and one recovery path. Repeat after the user changes text size with the screen open. Record which screens, settings and states you actually checked.
+
 Run the main task with VoiceOver and then with the appropriate keyboard, switch or touch input. Check name, role, value, reading order, adjustable actions, focus restoration and announcement of meaningful changes. Hide decorative elements. Avoid reading a timer every second. Test keyboard dismissal, progress, cancellation and retry. Check color differentiation and reduced motion with real settings.
 
 For native apps use Accessibility Inspector and, where supported, an XCTest UI test with `try app.performAccessibilityAudit()` on each important screen after reaching a stable state. Inspect findings individually. Automated audits do not exercise the full task. For claims in App Store Connect test Apple's current evaluation criteria across **all common tasks** per supported device. Document exceptions and unknowns.

@@ -43,6 +43,20 @@ class Package(unittest.TestCase):
             heading = ref.read_text(encoding="utf-8").splitlines()[0]
             self.assertIn("#" + heading + "\n", guide, ref.name)
 
+    def test_accessibility_review_routes(self):
+        chapter = SKILL / "references/accessibility.md"
+        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("(references/accessibility.md)", entry)
+        for name in ("shared", "preflight", "report"):
+            ref = chapter.with_name(name + ".md").read_text(encoding="utf-8")
+            self.assertIn("(accessibility.md)", ref, name)
+        portable = (ROOT / "docs/portable.md").read_text(encoding="utf-8")
+        for check in ("Largest Dynamic Type sizes", "VoiceOver labels"):
+            self.assertIn(check, entry)
+            self.assertIn("### " + check + "\n", portable)
+        for size in range(1, 6):
+            self.assertIn("AX" + str(size), chapter.read_text(encoding="utf-8"))
+
     def test_readme_copy(self):
         # Commands, file names, URLs and Markdown tables require their punctuation.
         text = (ROOT / "README.md").read_text(encoding="utf-8")

@@ -6,6 +6,10 @@ Begin with the target, surface, appearance, version, test environment, evidence 
 
 Identify each result as verified, issue, unknown or inapplicable. Name the source of the evidence. Prefer a file and key or line, screenshot region, device observation or build validation message. Distinguish user reports from tests you ran. Cite the policy URL and section when a requirement applies. State when you could not check current policy.
 
+## Accessibility results
+
+Report **Largest Dynamic Type sizes** and **VoiceOver labels** separately for each target. Use the [accessibility protocol](accessibility.md). Record the tested size range, device or window and content state. For a control, record its visible title, accessible name, role, value and what VoiceOver actually announced if observed. Scope each verdict to the available evidence. A verified label in an accessibility tree can coexist with unknown spoken behavior. For missing evidence, give a reproducible next test.
+
 ## Sample findings
 
 These are separate fictional cases. Replace them with observations from the target project.

@@ -15,6 +15,7 @@
   <a href="#try-a-review">Try a review</a> ·
   <a href="#install">Install</a> ·
   <a href="#how-the-skill-uses-the-hig">Apple HIG</a> ·
+  <a href="#dynamic-type-and-voiceover">Accessibility</a> ·
   <a href="#app-store-preflight">App Store preflight</a> ·
   <a href="#verification">Verification</a>
 </p>
@@ -32,7 +33,7 @@ Give your agent a goal and share a description, screenshot, codebase or build. A
 | When you want to | Try asking your agent |
 | --- | --- |
 | Design a new flow | Sketch checkout on iPhone and iPad. Show how a customer can retry a failed payment without losing their address. |
-| Improve accessibility | Update this SwiftUI settings screen so every label stays readable at the largest Dynamic Type size. Show me how you tested it. |
+| Improve accessibility | Review the largest Dynamic Type sizes and VoiceOver labels on this screen. Show what you verified and how to repeat each check. |
 | Test a website | Check this form on a phone and a desktop. Can I reach Submit with the onscreen keyboard open or by using only the Tab key? |
 | Review an existing app | Review the Save command in this Mac app. With two documents open, how can I confirm which one will receive my changes? |
 | Compare visual treatments | Show the media toolbar with standard controls and with Liquid Glass. Keep captions solid and show what happens with Reduce Transparency enabled. |
@@ -171,6 +172,20 @@ Start with the default and account for the space between adjacent controls. For 
 
 Try the main task with VoiceOver, larger text, increased contrast, reduced motion and reduced transparency. Confirm that the interface communicates a change even if the user cannot see its color or hear its sound. The [shared protocol](skills/apple-ui-design/references/shared.md) explains what to record.
 
+### Dynamic Type and VoiceOver
+
+Every interface review asks two questions. Can people finish the task at the largest text size? Can they identify and operate the controls using VoiceOver? The [accessibility protocol](skills/apple-ui-design/references/accessibility.md) reports these results separately.
+
+**Largest Dynamic Type sizes.** On iPhone and iPad, check the default and the accessibility sizes from AX1 through AX5. Try a narrow window, long labels and a validation error. If a checkout total disappears, let the row grow or stack the actions, then repeat the purchase flow. For Watch and Mac use the largest available setting. Check browser text resizing and reflow separately. See [Apple’s Larger Text criteria](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/larger-text-evaluation-criteria/).
+
+**VoiceOver labels.** Listen to each control before and after activation. Check the name, role, value, focus order and state. For example, a customer should be able to tell which item a Remove button will delete. Keep a native title that already identifies the action. See [Apple’s VoiceOver criteria](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/voiceover-evaluation-criteria/).
+
+A screenshot at AX5 can show clipped text. It cannot tell you what VoiceOver announced. The review marks missing evidence as unknown and gives the next device test. The build checker alone cannot verify either behavior.
+
+Try this after loading the skill in your project.
+
+> Review the main task and one error path. Test the largest supported text sizes and verify VoiceOver labels on controls that change state. For each check, report what you observed, what remains unknown and how I can repeat the test.
+
 ### Keep Liquid optional
 
 Standard system appearance is the default. Native controls may already reflect the current system design. The skill adds custom [Liquid Glass](https://developer.apple.com/design/human-interface-guidelines/materials) treatments only when you request them.
@@ -221,7 +236,7 @@ Ask for a [review report](skills/apple-ui-design/references/report.md) that cite
 
 ## Verification
 
-The plugin was tested in Claude Code 2.1.352 with Opus 5.5 on fictional iPad and Apple Watch cases. See the [test guide](docs/verification.md) for the exercise, local checks and their limits. The automated suite uses synthetic fixtures and runs without an account or a network connection.
+The plugin was tested in Claude Code 2.1.352 with Opus 5.5 on a fictional iPhone checkout and workout timers for iPad and Apple Watch. The checkout review identified a clipped total at AX5 and left the spoken label of an icon unverified because no device was available. See the [test guide](docs/verification.md) for the exercise, local checks and their limits. The automated suite uses synthetic fixtures and runs without an account or a network connection.
 
 ```sh
 python3 -B -m unittest discover -s tests -v

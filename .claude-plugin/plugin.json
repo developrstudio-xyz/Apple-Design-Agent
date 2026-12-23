@@ -1,7 +1,7 @@
 {
   "name": "apple-design-agent",
-  "version": "1.0.0",
-  "description": "Design and review interfaces using Apple platform guidance. Inspect iPhone, iPad, Apple Watch and Mac builds before App Store review.",
+  "version": "1.1.0",
+  "description": "Design and review Apple interfaces, check the largest Dynamic Type sizes and VoiceOver labels, and inspect builds before App Store review.",
   "author": { "name": "Developr Studio", "url": "https://developrstudio.xyz" },
   "homepage": "https://github.com/developrstudio-xyz/Apple-Design-Agent",
   "repository": "https://github.com/developrstudio-xyz/Apple-Design-Agent",

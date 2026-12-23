@@ -9,6 +9,12 @@ MODEL = "claude-opus-5-5"
 REFERENCES = ROOT / "skills/apple-ui-design/references"
 COMMAND = "/apple-design-agent:apple-ui-design"
 CASES = {
+    "ios.md": (
+        "Review an iPhone checkout. A supplied AX5 screenshot shows the order total "
+        "cut off. An icon in a cart row has only a test identifier in the supplied "
+        "snippet. A standard Save button uses a visible text title. We have no "
+        "accessibility tree or audio. Give separate findings and a retest for each."
+    ),
     "tablet.md": (
         "A native iPad workout timer loses its active exercise in a narrow window. "
         "Reset requires a swipe. Give a fix and a retest per finding. Explain your "
@@ -54,8 +60,21 @@ def run(reference, task):
         raise SystemExit("Expected a successful response from " + MODEL)
     answer = data["result"]
     print(MODEL, reference, answer, sep="\n")
+    if reference == "ios.md":
+        check_accessibility(reads, answer)
     if reference not in reads or data.get("permission_denials"):
         raise SystemExit("Check the skill reference and permissions before accepting this run.")
+
+
+def check_accessibility(reads, answer):
+    """Verify routing and topic coverage. Review the quality of the answer manually."""
+    if "accessibility.md" not in reads:
+        raise SystemExit("The accessibility protocol was not read.")
+    text = answer.casefold()
+    for alternatives in (("ax5", "accessibility5"), ("voiceover",), ("label", "name"),
+                         ("unknown", "unverified", "cannot verify", "not verified")):
+        if not any(term in text for term in alternatives):
+            raise SystemExit("Missing accessibility evidence or limitation: " + alternatives[0])
 
 
 if __name__ == "__main__":
